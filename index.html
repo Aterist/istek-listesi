@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fırat'ın hediye listesi</title>
+<meta name="description" content="Kişisel bir hediye listesi sayfası: her ürün bir kart olarak adı, kısa açıklaması, güncel fiyatı, mağaza bağlantısı ve fiyatın son kontrol tarihiyle görünür. Kategoriye göre süzülebilir, fiyata göre sıralanabilir. Kırmızı kurdeleli bir hediye kutusu çizimiyle açılan sıcak bir dilek listesi, wishlist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1a0d12);
+--ink:light-dark(#22141a,#f6eef1);
+--soft:light-dark(#6d5a61,#c9b5bc);
+--berry:light-dark(#b3123a,#ff5c7f);
+--band:light-dark(#b3123a,#5a0d22);
+--gold:light-dark(#f2b705,#ffcd3c);
+--card:light-dark(#fff6f8,#26151c);
+--line:light-dark(#f0d6dd,#3b2229);
+--ok:light-dark(#1f7a4a,#5fd39a);
+--warn:light-dark(#a35a00,#ffb54d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+header.band{background:var(--band);color:#fff;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+header h1{font-size:clamp(34px,6vw,52px)}
+header p{max-width:36em;margin:14px 0 0;font-size:17px;color:#ffe9ee}
+header .meta{font-size:14px;color:#ffd3dc;margin-top:18px}
+header svg{width:100%;max-width:360px;justify-self:center;height:auto}
+@media(max-width:640px){header.band{grid-template-columns:1fr}header svg{max-width:220px;order:-1}}
+.wrap{max-width:1240px;margin:0 auto}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 420px}
+button,select{font:inherit;font-size:16px;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px;cursor:pointer}
+button[aria-pressed=true]{background:var(--berry);border-color:var(--berry);color:#fff}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+label.sort{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.cat{font-size:13px;font-weight:700;color:var(--berry)}
+.card h3{font-size:21px}
+.card p{margin:0;color:var(--soft);font-size:15px}
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:auto;padding-top:6px}
+.price b{font-family:Fredoka,Nunito,sans-serif;font-size:26px;font-weight:600}
+.price s{color:var(--soft);font-size:14px}
+.tag{font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--bg);border:1px solid var(--line)}
+.tag.ok{color:var(--ok)}.tag.warn{color:var(--warn)}.tag.off{color:var(--soft)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--soft)}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--berry);color:#fff;font-weight:700;text-decoration:none;font-size:15px}
+.nolink{font-size:14px;color:var(--soft);font-style:italic}
+.note{font-size:14px;color:var(--soft);margin-top:26px;max-width:62em}
+.empty{color:var(--soft)}
+.sub{flex-basis:100%;font-size:13px;color:var(--soft)}
+@media(prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-2px)}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div>
+    <h1>Fırat'ın hediye listesi</h1>
+    <p>Atölye aletleri, ev sunucusu parçaları, 3D yazıcı eklentisi, bir bateri ve bahçeye bir gülibrişim. Hepsi gerçekten istediğim şeyler; aşağıda her birinin mağazası ve güncel fiyatı var.</p>
+    <div class="meta" id="meta">Fiyatlar her sabah mağazaların kendi sayfasından kontrol ediliyor.</div>
+  </div>
+  <svg viewBox="0 0 320 300" role="img" aria-label="Kırmızı kurdeleli hediye kutusu">
+    <ellipse cx="160" cy="282" rx="128" ry="12" fill="#000" opacity=".18"/>
+    <defs>
+      <linearGradient id="bx" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f3e2e7"/></linearGradient>
+      <linearGradient id="lid" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ead2d9"/></linearGradient>
+    </defs>
+    <rect x="52" y="132" width="216" height="146" rx="10" fill="url(#bx)"/>
+    <rect x="160" y="132" width="108" height="146" rx="10" fill="#000" opacity=".06"/>
+    <rect x="40" y="102" width="240" height="44" rx="10" fill="url(#lid)"/>
+    <rect x="40" y="134" width="240" height="12" fill="#000" opacity=".07"/>
+    <rect x="144" y="102" width="32" height="176" fill="#f2b705"/>
+    <rect x="160" y="102" width="16" height="176" fill="#d99f00"/>
+    <path d="M160 104c-30-48-92-58-96-24-4 30 58 32 96 24z" fill="#f2b705"/>
+    <path d="M160 104c30-48 92-58 96-24 4 30-58 32-96 24z" fill="#ffcd3c"/>
+    <path d="M160 104c-22-30-62-40-70-22" fill="none" stroke="#d99f00" stroke-width="4" stroke-linecap="round"/>
+    <path d="M160 104c22-30 62-40 70-22" fill="none" stroke="#e0a800" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="160" cy="104" r="14" fill="#e0a800"/>
+    <circle cx="74" cy="58" r="5" fill="#ffd3dc"/><circle cx="262" cy="40" r="4" fill="#ffd3dc"/><circle cx="286" cy="120" r="3" fill="#ffe9ee"/><circle cx="30" cy="70" r="3" fill="#ffe9ee"/>
+  </svg>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <div class="bar">
+      <div class="chips" id="chips" role="group" aria-label="Kategori"></div>
+      <label class="sort" for="sort">Sırala
+        <select id="sort">
+          <option value="list">Listedeki sıra</option>
+          <option value="asc">Ucuzdan pahalıya</option>
+          <option value="desc">Pahalıdan ucuza</option>
+        </select>
+      </label>
+    </div>
+    <div class="grid" id="grid"><p class="empty">Liste yükleniyor…</p></div>
+    <p class="empty" id="empty" hidden>Bu kategoride ürün yok.</p>
+    <p class="note" id="note">Dolar fiyatlı ürünler günün kuruyla Türk lirasına çevrilir. "Fiyat okunamadı" yazan ürünlerde son bilinen fiyat duruyor. "Mağazada yok" yazanların sayfası mağazadan kaldırılmış.</p>
+  </div>
+</main>
+
+<script>
+{
+const AYLAR=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const tarih = s => { if(!s) return ''; const [y,m,d]=s.split('-').map(Number); return `${d} ${AYLAR[m-1]} ${y}`; };
+const esc = v => String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const tl = v => v.toLocaleString('tr-TR',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2})+' TL';
+const usd = v => '$'+v.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const STOK = {stokta:['Stokta','ok'],az:['Az kaldı','warn'],'tükendi':['Tükendi','off']};
+const chips = document.getElementById('chips');
+const sortEl = document.getElementById('sort');
+const grid = document.getElementById('grid');
+const empty = document.getElementById('empty');
+let items = [], cats = ['Tümü'], cat = 'Tümü', kur = null;
+
+const guncel = x => x.fiyat_tl ?? null;
+const sortVal = x => guncel(x) ?? x.eski_fiyat_tl ?? 0;
+
+function drawChips(){
+  chips.innerHTML = cats.map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join('');
+}
+function priceHtml(x){
+  const now = guncel(x);
+  if(x.durum==='sayfa_yok' || x.durum==='baglanti_yok'){
+    return `<b>${x.eski_fiyat_tl!=null?tl(x.eski_fiyat_tl):'—'}</b><span class="tag off">Mağazada yok</span>`;
+  }
+  if(now==null){
+    const v = x.eski_fiyat_tl;
+    return `<b>${v!=null?tl(v):'—'}</b><span class="tag off">Fiyat okunamadı</span>`;
+  }
+  const old = x.onceki_fiyat_tl && x.onceki_fiyat_tl > now*1.005 ? `<s>${tl(x.onceki_fiyat_tl)}</s>` : '';
+  const st = STOK[x.stok];
+  let tag = st ? `<span class="tag ${st[1]}">${st[0]}</span>` : '';
+  if(x.durum!=='tamam') tag += `<span class="tag off">Bugün okunamadı</span>`;
+  const sub = x.para_birimi==='USD' && x.fiyat!=null ? `<span class="sub">Mağazada ${usd(x.fiyat)}${kur?` · 1 $ = ${kur.usd_try.toLocaleString('tr-TR',{maximumFractionDigits:4})} TL`:''}</span>` : '';
+  return `<b>${tl(now)}</b>${old}${tag}${sub}`;
+}
+function draw(){
+  let list = items.filter(x=>cat==='Tümü'||x.kategori===cat);
+  const m = sortEl.value;
+  if(m==='asc') list.sort((a,b)=>sortVal(a)-sortVal(b));
+  if(m==='desc') list.sort((a,b)=>sortVal(b)-sortVal(a));
+  empty.hidden = list.length>0;
+  grid.innerHTML = list.map(x=>{
+    const link = x.url && x.durum!=='sayfa_yok' && x.durum!=='baglanti_yok';
+    const ne = guncel(x)==null ? 'Eski listedeki fiyat' : (x.kontrol ? 'Kontrol: '+tarih(x.kontrol) : '');
+    return `
+    <article class="card">
+      <span class="cat">${esc(x.kategori)}</span>
+      <h3>${esc(x.ad)}</h3>
+      <p>${esc(x.aciklama)}</p>
+      <div class="price">${priceHtml(x)}</div>
+      <div class="foot">
+        <span>${esc(ne)}</span>
+        ${link?`<a class="go" href="${esc(x.url)}" target="_blank" rel="noopener">Mağazada gör</a>`:`<span class="nolink">Başka mağazada aranacak</span>`}
+      </div>
+    </article>`}).join('');
+}
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;drawChips();draw();try{localStorage.setItem('wl-cat',cat)}catch(_){}});
+sortEl.addEventListener('change',()=>{draw();try{localStorage.setItem('wl-sort',sortEl.value)}catch(_){}});
+
+fetch('items.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(v=>{
+  items = (v.urunler||[]).filter(x=>x && x.ad);
+  kur = v.kur && v.kur.usd_try ? v.kur : null;
+  cats = ['Tümü',...new Set(items.map(x=>x.kategori).filter(Boolean))];
+  if(v.guncellendi) document.getElementById('meta').textContent = `Fiyatlar her sabah mağazaların kendi sayfasından kontrol ediliyor. Son kontrol: ${tarih(v.guncellendi)}.`;
+  try{const c=localStorage.getItem('wl-cat');if(c&&cats.includes(c))cat=c;const s=localStorage.getItem('wl-sort');if(s)sortEl.value=s;}catch(_){}
+  drawChips();draw();
+}).catch(()=>{grid.innerHTML='<p class="empty">Liste şu an yüklenemedi. Sayfayı biraz sonra yenile.</p>';});
+}
+</script>
+</body>
+</html>

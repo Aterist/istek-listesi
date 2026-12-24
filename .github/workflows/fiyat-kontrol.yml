@@ -1,0 +1,69 @@
+name: Fiyat kontrolü ve yayın
+
+on:
+  schedule:
+    - cron: "47 6 * * *"   # her gün 09:47 (Türkiye saati)
+  workflow_dispatch:        # Actions sekmesinden elle çalıştırmak için
+  push:
+    branches: [main]        # listeyi elle değiştirince sayfa yeniden yayınlanır
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: istek-listesi
+  cancel-in-progress: false
+
+jobs:
+  fiyat:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fiyatları oku
+        run: python scripts/fiyat_kontrol.py
+      - name: Değişiklikleri kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add items.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Fiyatlar güncellendi: $(date -u +%F)"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Fiyat düştüyse ya da stoğa girdiyse haber ver
+        if: hashFiles('bildirim.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create \
+            --title "Hediye listesi: fiyat düştü ya da ürün stoğa girdi ($(date -u +%d.%m.%Y))" \
+            --body-file bildirim.md \
+            --assignee "${{ github.repository_owner }}"
+
+  yayinla:
+    needs: fiyat
+    if: ${{ !cancelled() && needs.fiyat.result != 'failure' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.yayin.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - name: Sayfa dosyalarını hazırla
+        run: mkdir _site && cp index.html items.json _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: yayin
+        uses: actions/deploy-pages@v4
