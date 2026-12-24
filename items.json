@@ -259,6 +259,42 @@
       "durum_notu": "Bu site otomatik okumaya izin vermiyor",
       "kontrol": null,
       "degisim": null
+    },
+    {
+      "id": "ups900",
+      "ad": "Eaton 5E900UD UPS (900 VA)",
+      "kategori": "Ev ve sunucu",
+      "aciklama": "Elektrik kesilince ev sunucusunu ve modemi bir süre çalışır tutan, USB'den kapanma sinyali veren kesintisiz güç kaynağı.",
+      "magaza": "Teknosa",
+      "url": "https://www.teknosa.com/eaton-5e900ud-900va-line-interactive-ups-guc-kaynagi-schuko-cikis-usb-p-784958244",
+      "para_birimi": "TRY",
+      "fiyat": 7200.0,
+      "fiyat_tl": 7200.0,
+      "onceki_fiyat_tl": null,
+      "eski_fiyat_tl": 7200.0,
+      "stok": null,
+      "durum": "tamam",
+      "durum_notu": "Fiyat mağaza sayfasından okundu",
+      "kontrol": "2026-12-24",
+      "degisim": null
+    },
+    {
+      "id": "ups1600",
+      "ad": "Eaton 5E1600UD UPS (1600 VA)",
+      "kategori": "Ev ve sunucu",
+      "aciklama": "Daha güçlü kesintisiz güç kaynağı; sunucu, modem ve ağ cihazlarını birlikte daha uzun süre besler, USB'den kapanma sinyali verir.",
+      "magaza": "Teknosa",
+      "url": "https://www.teknosa.com/eaton-5e1600ud-1600va-line-interactive-ups-guc-kaynagi-schuko-cikis-usb-p-784958243",
+      "para_birimi": "TRY",
+      "fiyat": 10779.39,
+      "fiyat_tl": 10779.39,
+      "onceki_fiyat_tl": null,
+      "eski_fiyat_tl": 10779.39,
+      "stok": null,
+      "durum": "tamam",
+      "durum_notu": "Fiyat mağaza sayfasından okundu",
+      "kontrol": "2026-12-24",
+      "degisim": null
     }
   ]
 }
