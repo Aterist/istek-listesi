@@ -1,6 +1,6 @@
 # İstek listesi
 
-Fırat'ın hediye listesi. Sayfa GitHub Pages'te yayınlanıyor; fiyatlar her sabah 09:47'de mağazaların kendi sayfasından kontrol ediliyor.
+Fırat'ın hediye listesi. Sayfa GitHub Pages'te yayınlanıyor; fiyatlar her sabah 10:00'da mağazaların kendi sayfasından kontrol ediliyor.
 
 - **Fiyatlar:** Mağaza TL gösteriyorsa o fiyat kullanılır. Dolar gösteriyorsa günün TCMB döviz satış kuruyla TL'ye çevrilir.
 - **Bildirim:** Bir ürünün fiyatı düşerse ya da tükenmiş bir ürün yeniden stoğa girerse depoda bir issue açılır ve sana atanır. GitHub uygulamasında bildirimlerin açıksa telefonuna düşer.

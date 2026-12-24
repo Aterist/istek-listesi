@@ -2,7 +2,7 @@ name: Fiyat kontrolü ve yayın
 
 on:
   schedule:
-    - cron: "47 6 * * *"   # her gün 09:47 (Türkiye saati)
+    - cron: "0 7 * * *"    # her gün 10:00 (Türkiye saati)
   workflow_dispatch:        # Actions sekmesinden elle çalıştırmak için
   push:
     branches: [main]        # listeyi elle değiştirince sayfa yeniden yayınlanır
