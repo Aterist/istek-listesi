@@ -329,7 +329,7 @@
       "eski_fiyat_tl": 7875.0,
       "stok": "stokta",
       "durum": "tamam",
-      "durum_notu": "Fiyat mağaza sayfasından okundu (KDV dahil)",
+      "durum_notu": "Fiyat JSON-LD üzerinden okundu",
       "kontrol": "2026-12-24",
       "degisim": null,
       "kdv_ekle": 20
