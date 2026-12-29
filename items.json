@@ -82,7 +82,9 @@
       "durum_notu": "Fiyat sayfa metni üzerinden okundu",
       "kontrol": "2026-12-29",
       "degisim": null,
-      "kdv_ekle": 20
+      "kdv_ekle": 20,
+      "gorsel": "https://www.dunyagrup.com/images/thumbnails/640/640/detailed/729/Western_Digital_WD_Red_Plus_NAS_Hard_Drive_4TB_3.5_SATA_6Gb_WD40EFPX.webp",
+      "gorsel_elle": true
     },
     {
       "id": "cider",
@@ -138,7 +140,9 @@
       "durum": "okunamadi",
       "durum_notu": "Mağaza 403 hatası verdi",
       "kontrol": "2026-12-24",
-      "degisim": null
+      "degisim": null,
+      "gorsel": "https://static.ticimax.cloud/7505/uploads/urunresimleri/buyuk/1ef9a213-8afc-479c-83fc-5e225c48db70--b279-.jpg",
+      "gorsel_elle": true
     },
     {
       "id": "makaron",
@@ -156,7 +160,9 @@
       "durum": "okunamadi",
       "durum_notu": "Mağaza 403 hatası verdi",
       "kontrol": "2026-12-24",
-      "degisim": null
+      "degisim": null,
+      "gorsel": "https://static.ticimax.cloud/7505/uploads/urunresimleri/buyuk/renkli-daralan-makaron-seti-530-parca--5-ac6a.jpg",
+      "gorsel_elle": true
     },
     {
       "id": "havyateli",
@@ -174,7 +180,9 @@
       "durum": "okunamadi",
       "durum_notu": "Mağaza 403 hatası verdi",
       "kontrol": "2026-12-24",
-      "degisim": null
+      "degisim": null,
+      "gorsel": "https://static.ticimax.cloud/7505/uploads/urunresimleri/buyuk/e0490e3c-7219-4aa9-9153-116a82de0639.jpg",
+      "gorsel_elle": true
     },
     {
       "id": "kartutucu",
@@ -192,7 +200,9 @@
       "durum": "okunamadi",
       "durum_notu": "Mağaza 403 hatası verdi",
       "kontrol": "2026-12-24",
-      "degisim": null
+      "degisim": null,
+      "gorsel": "https://static.ticimax.cloud/7505/uploads/urunresimleri/buyuk/buyutecli-kart-tutucu-zd126-2-1522.jpg",
+      "gorsel_elle": true
     },
     {
       "id": "gulibrisim",
@@ -229,7 +239,9 @@
       "durum": "okunamadi",
       "durum_notu": "Mağaza 403 hatası verdi",
       "kontrol": "2026-12-24",
-      "degisim": null
+      "degisim": null,
+      "gorsel": "https://reimg-teknosa-cloud-prod.mncdn.com/mnresize/600/600/productimage/784953839/784953839_0_MC/db101e9e99bd47c3ae0ff97865ae050e.jpg",
+      "gorsel_elle": true
     },
     {
       "id": "hidrometre",
@@ -283,7 +295,9 @@
       "durum": "okunamadi",
       "durum_notu": "Mağaza 403 hatası verdi",
       "kontrol": "2026-12-24",
-      "degisim": null
+      "degisim": null,
+      "gorsel": "https://reimg-teknosa-cloud-prod.mncdn.com/mnresize/600/600/productimage/784958244/784958244_1_MC/63004ff14bad4f6385e8b119766f6b37.jpg",
+      "gorsel_elle": true
     },
     {
       "id": "ups1600",
@@ -301,7 +315,9 @@
       "durum": "okunamadi",
       "durum_notu": "Mağaza 403 hatası verdi",
       "kontrol": "2026-12-24",
-      "degisim": null
+      "degisim": null,
+      "gorsel": "https://reimg-teknosa-cloud-prod.mncdn.com/mnresize/600/600/productimage/784958243/784958243_3_MC/5f17af7f69264a36a457aacc8dcff69b.jpg",
+      "gorsel_elle": true
     },
     {
       "id": "apc1600",
@@ -319,7 +335,9 @@
       "durum": "okunamadi",
       "durum_notu": "Mağaza 403 hatası verdi",
       "kontrol": "2026-12-24",
-      "degisim": null
+      "degisim": null,
+      "gorsel": "https://www.incehesap.com/resim/urun/202409/66e7df47f2e012.52730890_lfehmqkjgpnoi_500.webp",
+      "gorsel_elle": true
     },
     {
       "id": "mikroskop",
@@ -357,7 +375,9 @@
       "durum": "okunamadi",
       "durum_notu": "Fiyat sayfada bulunamadı",
       "kontrol": "2026-12-28",
-      "degisim": null
+      "degisim": null,
+      "gorsel": "https://cdn.dsmcdn.com/mnresize/620/920/ty2069/prod/QC_ENRICHMENT/20261218/17/727264e2-767c-32ff-8a04-aea7a7661963/1_org_zoom.jpg",
+      "gorsel_elle": true
     },
     {
       "id": "ds-surucu",
@@ -612,7 +632,9 @@
       "durum": "okunamadi",
       "durum_notu": "Fiyat sayfada bulunamadı",
       "kontrol": "2026-12-28",
-      "degisim": null
+      "degisim": null,
+      "gorsel": "https://cdn.dsmcdn.com/mnresize/620/920/ty878/product/media/images/20230511/18/345893902/934546873/1/1_org_zoom.jpg",
+      "gorsel_elle": true
     },
     {
       "id": "ds-promicro",
