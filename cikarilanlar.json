@@ -1,25 +1,3 @@
 {
-  "urunler": [
-    {
-      "id": "deneme-urunu-2-silinecek",
-      "ad": "Deneme ürünü 2 (silinecek)",
-      "kategori": "Deneme",
-      "aciklama": "Elle fiyat denemesi <b>x</b>",
-      "magaza": "Amazon.com.tr",
-      "url": "https://www.amazon.com.tr/dp/B00O8068M2",
-      "para_birimi": "TRY",
-      "fiyat": 1299.9,
-      "fiyat_tl": 1299.9,
-      "onceki_fiyat_tl": null,
-      "eski_fiyat_tl": 1299.9,
-      "stok": null,
-      "durum": "atlandi",
-      "durum_notu": "Bu site otomatik okumaya izin vermiyor",
-      "kontrol": "2026-12-29",
-      "degisim": null,
-      "istek": 3,
-      "cikarildi": "2026-12-29",
-      "sira": 43
-    }
-  ]
+  "urunler": []
 }
