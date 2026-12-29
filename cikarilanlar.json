@@ -1,3 +1,48 @@
 {
-  "urunler": []
+  "urunler": [
+    {
+      "id": "deneme-urunu-2-silinecek",
+      "ad": "Deneme ürünü 2 (silinecek)",
+      "kategori": "Deneme",
+      "aciklama": "Elle fiyat denemesi <b>x</b>",
+      "magaza": "Amazon.com.tr",
+      "url": "https://www.amazon.com.tr/dp/B00O8068M2",
+      "para_birimi": "TRY",
+      "fiyat": 1299.9,
+      "fiyat_tl": 1299.9,
+      "onceki_fiyat_tl": null,
+      "eski_fiyat_tl": 1299.9,
+      "stok": null,
+      "durum": "atlandi",
+      "durum_notu": "Bu site otomatik okumaya izin vermiyor",
+      "kontrol": "2026-12-29",
+      "degisim": null,
+      "istek": 3,
+      "cikarildi": "2026-12-29",
+      "sira": 43
+    },
+    {
+      "id": "deneme-urunu-1-silinecek",
+      "ad": "Deneme ürünü 1 (silinecek)",
+      "kategori": "Atölye",
+      "aciklama": "",
+      "magaza": "Motorobit",
+      "url": "https://www.motorobit.com/10k-tek-turlu-potansiyometre",
+      "para_birimi": "TRY",
+      "fiyat": 25.2,
+      "fiyat_tl": 25.2,
+      "onceki_fiyat_tl": null,
+      "eski_fiyat_tl": 25.2,
+      "stok": "stokta",
+      "durum": "tamam",
+      "durum_notu": "Fiyat JSON-LD üzerinden okundu",
+      "kontrol": "2026-12-29",
+      "degisim": null,
+      "istek": 2,
+      "kdv_ekle": 20,
+      "gorsel": "https://motorobit.tsoftcdn.com/10k-tek-turlu-potansiyometre-potansiyometre-motorobit-48035-33-O.jpg",
+      "cikarildi": "2026-12-29",
+      "sira": 43
+    }
+  ]
 }
