@@ -54,6 +54,30 @@ label.sort{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--so
 .note{font-size:14px;color:var(--soft);margin-top:26px;max-width:62em}
 .empty{color:var(--soft)}
 .sub{flex-basis:100%;font-size:13px;color:var(--soft)}
+.pic{margin:-18px -18px 4px;height:190px;border-radius:16px 16px 0 0;background:#fff;display:grid;place-items:center;overflow:hidden;border-bottom:1.5px solid var(--line)}
+.pic img{display:block;width:100%;height:190px;object-fit:contain;padding:12px}
+.pic.yok{background:var(--bg);color:var(--line)}
+.pic.yok svg{width:64px;height:64px}
+[hidden]{display:none!important}
+.edit{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;padding-bottom:18px;border-bottom:1.5px dashed var(--line)}
+.main{background:var(--berry);border-color:var(--berry);color:#fff;font-weight:700}
+.main:disabled{opacity:.6}
+.quiet{background:transparent}
+.cut{align-self:stretch;color:var(--berry);background:transparent}
+dialog{border:1.5px solid var(--line);border-radius:20px;background:var(--bg);color:var(--ink);padding:22px;width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+dialog::backdrop{background:rgb(0 0 0/.55)}
+dialog h2{font-size:25px;margin-bottom:12px}
+dialog p{margin:0 0 12px}
+dialog .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+dialog .row>*{flex:1 1 auto}
+.f{display:block;margin-bottom:14px;font-weight:700;font-size:15px}
+.f small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+.f input,.f select,.f textarea{display:block;width:100%;margin-top:4px;font:inherit;font-weight:400;font-size:16px;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:9px 12px}
+.f input:focus-visible,.f textarea:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.two{display:grid;grid-template-columns:1fr 96px;gap:10px;align-items:end}
+.err{color:var(--warn);font-weight:700;font-size:15px}
+.old{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.old small{display:block;color:var(--soft)}
 @media(prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-2px)}}
 </style>
 </head>
@@ -87,6 +111,11 @@ label.sort{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--so
 
 <main class="band">
   <div class="wrap">
+    <div class="edit" id="edit" hidden>
+      <button type="button" class="main" id="add">+ Ürün ekle</button>
+      <button type="button" id="removed">Çıkarılanlar</button>
+      <button type="button" class="quiet" id="close">Düzenlemeyi kapat</button>
+    </div>
     <div class="bar">
       <div class="chips" id="chips" role="group" aria-label="Kategori"></div>
       <label class="sort" for="sort">Sırala
@@ -102,6 +131,7 @@ label.sort{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--so
     <p class="note" id="note">Dolar fiyatlı ürünler günün kuruyla Türk lirasına çevrilir. "Fiyat okunamadı" yazan ürünlerde son bilinen fiyat duruyor. "Mağazada yok" yazanların sayfası mağazadan kaldırılmış.</p>
   </div>
 </main>
+<dialog id="dlg" aria-labelledby="dlgh"></dialog>
 
 <script>
 {
@@ -115,6 +145,11 @@ const chips = document.getElementById('chips');
 const sortEl = document.getElementById('sort');
 const grid = document.getElementById('grid');
 const empty = document.getElementById('empty');
+const dlg = document.getElementById('dlg');
+const editBar = document.getElementById('edit');
+const DEPO = 'https://github.com/Aterist/istek-listesi';
+const KUTU = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2-4-6-4-6-1.5S9 7 12 7zm0 0c2-4 6-4 6-1.5S15 7 12 7z"/></svg>';
+let duzen = false, cikanlar = [];
 let items = [], cats = ['Tümü'], cat = 'Tümü', kur = null;
 
 const guncel = x => x.fiyat_tl ?? null;
@@ -139,6 +174,11 @@ function priceHtml(x){
   const sub = x.para_birimi==='USD' && x.fiyat!=null ? `<span class="sub">Mağazada ${usd(x.fiyat)}${kur?` · 1 $ = ${kur.usd_try.toLocaleString('tr-TR',{maximumFractionDigits:4})} TL`:''}</span>` : '';
   return `<b>${tl(now)}</b>${old}${tag}${sub}`;
 }
+const picHtml = x => /^https:\/\//.test(x.gorsel||'')
+  ? `<div class="pic"><img src="${esc(x.gorsel)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>`
+  : `<div class="pic yok">${KUTU}</div>`;
+// Mağaza görseli vermezse kart boş kutu yerine hediye simgesiyle görünür
+grid.addEventListener('error',e=>{const p=e.target.closest&&e.target.closest('.pic');if(p){p.className='pic yok';p.innerHTML=KUTU}},true);
 function draw(){
   let list = items.filter(x=>cat==='Tümü'||x.kategori===cat);
   const m = sortEl.value;
@@ -147,30 +187,137 @@ function draw(){
   empty.hidden = list.length>0;
   grid.innerHTML = list.map(x=>{
     const link = x.url && x.durum!=='sayfa_yok' && x.durum!=='baglanti_yok';
-    const ne = guncel(x)==null ? 'Eski listedeki fiyat' : (x.kontrol ? 'Kontrol: '+tarih(x.kontrol) : '');
+    const ne = guncel(x)==null ? (x.eski_fiyat_tl!=null?'Eski listedeki fiyat':'') : (x.kontrol ? 'Kontrol: '+tarih(x.kontrol) : '');
     return `
     <article class="card">
+      ${picHtml(x)}
       <span class="cat">${esc(x.kategori)}</span>
       <h3>${esc(x.ad)}</h3>
-      <p>${esc(x.aciklama)}</p>
+      ${x.aciklama?`<p>${esc(x.aciklama)}</p>`:''}
       <div class="price">${priceHtml(x)}</div>
       <div class="foot">
         <span>${esc(ne)}</span>
         ${link?`<a class="go" href="${esc(x.url)}" target="_blank" rel="noopener">Mağazada gör</a>`:`<span class="nolink">Başka mağazada aranacak</span>`}
       </div>
+      ${duzen?`<button type="button" class="cut" data-cut="${esc(x.id)}" aria-label="${esc(x.ad)}: listeden çıkar">Listeden çıkar</button>`:''}
     </article>`}).join('');
 }
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;drawChips();draw();try{localStorage.setItem('wl-cat',cat)}catch(_){}});
 sortEl.addEventListener('change',()=>{draw();try{localStorage.setItem('wl-sort',sortEl.value)}catch(_){}});
 
-fetch('items.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(v=>{
+const yukle = () => fetch('items.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(v=>{
   items = (v.urunler||[]).filter(x=>x && x.ad);
   kur = v.kur && v.kur.usd_try ? v.kur : null;
   cats = ['Tümü',...new Set(items.map(x=>x.kategori).filter(Boolean))];
   if(v.guncellendi) document.getElementById('meta').textContent = `Fiyatlar her sabah mağazaların kendi sayfasından kontrol ediliyor. Son kontrol: ${tarih(v.guncellendi)}.`;
-  try{const c=localStorage.getItem('wl-cat');if(c&&cats.includes(c))cat=c;const s=localStorage.getItem('wl-sort');if(s)sortEl.value=s;}catch(_){}
+  if(!cats.includes(cat)) cat='Tümü';
   drawChips();draw();
+});
+try{const s=localStorage.getItem('wl-sort');if(s)sortEl.value=s;}catch(_){}
+yukle().then(()=>{
+  try{const c=localStorage.getItem('wl-cat');if(c&&cats.includes(c)){cat=c;drawChips();draw()}}catch(_){}
 }).catch(()=>{grid.innerHTML='<p class="empty">Liste şu an yüklenemedi. Sayfayı biraz sonra yenile.</p>';});
+
+// ---------- düzenleme ----------
+// Tuşlar adresin sonuna #duzenle yazınca görünür. Bu bir güvenlik önlemi değil, yalnızca ziyaretçileri
+// şaşırtmamak için: değişikliği GitHub'da depo sahibi onaylamazsa hiçbir istek uygulanmaz.
+function duzenAyarla(acik){
+  duzen=acik;editBar.hidden=!acik;
+  try{acik?localStorage.setItem('wl-duzenle','1'):localStorage.removeItem('wl-duzenle')}catch(_){}
+  if(items.length)draw();
+}
+const adrestenAc = () => {if(location.hash==='#duzenle')duzenAyarla(true)};
+try{if(localStorage.getItem('wl-duzenle'))duzenAyarla(true)}catch(_){}
+adrestenAc();addEventListener('hashchange',adrestenAc);
+document.getElementById('close').addEventListener('click',()=>{history.replaceState(null,'',location.pathname);duzenAyarla(false)});
+
+function ac(html){dlg.innerHTML=html;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+dlg.addEventListener('click',e=>{if(e.target.closest('[data-kapat]'))dlg.close()});
+
+// İsteği, içi dolu bir GitHub issue'su olarak açar; "Create"e sahibi basınca depo iş akışı uygular.
+function gonder(baslik,istek){
+  const metin = `Bu metni değiştirme, yalnızca Create düğmesine bas.\n\n\`\`\`json\n${JSON.stringify(istek).replace(/`/g,"'")}\n\`\`\`\n`;
+  const adres = `${DEPO}/issues/new?title=${encodeURIComponent(baslik)}&body=${encodeURIComponent(metin)}`;
+  ac(`<h2 id="dlgh">Son adım: GitHub'da onayla</h2>
+    <p>Açılan sayfada <b>Create</b> düğmesine bas. Liste bir iki dakika içinde yenilenir, sonucu GitHub bildirim olarak da yazar.</p>
+    <p class="empty">Sayfa açılmadıysa <a href="${esc(adres)}" target="_blank" rel="noopener" style="color:var(--berry)">buradan aç</a>. Metin kutusu boş geldiyse metni kopyalayıp içine yapıştır.</p>
+    <div class="row"><button type="button" id="kopya">Metni kopyala</button><button type="button" class="main" id="yenile">Listeyi yenile</button></div>
+    <div class="row"><button type="button" class="quiet" data-kapat>Kapat</button></div>`);
+  document.getElementById('kopya').addEventListener('click',e=>{const b=e.currentTarget;
+    navigator.clipboard.writeText(metin).then(()=>{b.textContent='Kopyalandı'},()=>{b.textContent='Kopyalanamadı'})});
+  document.getElementById('yenile').addEventListener('click',e=>{const b=e.currentTarget;b.disabled=true;
+    yukle().then(()=>dlg.close(),()=>{b.disabled=false;b.textContent='Olmadı, yeniden dene'})});
+  window.open(adres,'_blank','noopener');
+}
+
+// Mağaza uygulamasından "Paylaş" ile gelen metin de olabilir: içinden bağlantıyı ve varsa adı ayırır
+function linkAyir(v){
+  const m = v.match(/https?:\/\/[^\s<>"]+/i) || v.match(/(?:[\w-]+\.)+[a-z]{2,}\/[^\s<>"]*/i);
+  if(!m) return null;
+  let u; try{u=new URL(/^http/i.test(m[0])?m[0]:'https://'+m[0])}catch(_){return null}
+  let ad = v.replace(m[0],' ').replace(/\s+/g,' ').trim();
+  if(!ad){
+    const p = u.pathname.split('/').filter(Boolean).map(s=>{try{return decodeURIComponent(s)}catch(_){return s}});
+    ad = (p.filter(s=>(s.match(/-/g)||[]).length>1).sort((a,b)=>b.length-a.length)[0]||'').replace(/\.\w+$/,'').replace(/-(p|pm)-\w+$/,'').replace(/-/g,' ').trim();
+    ad = ad && ad[0].toLocaleUpperCase('tr')+ad.slice(1);
+  }
+  return {url:u.href,ad:ad.slice(0,120)};
+}
+function ekleAc(){
+  const ks = cats.slice(1);
+  ac(`<h2 id="dlgh">Ürün ekle</h2><form id="form" novalidate>
+    <label class="f">Ürünün bağlantısı<input name="url" inputmode="url" autocomplete="off" placeholder="https://"></label>
+    <label class="f">Adı<input name="ad" maxlength="120" autocomplete="off"></label>
+    <label class="f">Kategori<select name="kategori">${ks.map(k=>`<option${k===cat?' selected':''}>${esc(k)}</option>`).join('')}<option value="+">Yeni kategori…</option></select></label>
+    <label class="f" id="yeni" ${ks.length?'hidden':''}>Yeni kategorinin adı<input name="yeni" maxlength="40" autocomplete="off"></label>
+    <label class="f">Açıklama <small>İstersen, bir cümle</small><textarea name="aciklama" rows="2" maxlength="300"></textarea></label>
+    <div class="two"><label class="f">Fiyat <small>Boş bırakırsan mağazadan okunur. Amazon, Trendyol, Teknosa gibi okunamayanlarda elle yaz.</small><input name="fiyat" inputmode="decimal" autocomplete="off" placeholder="1.299,90"></label>
+    <label class="f">Birim<select name="pb"><option value="TRY">TL</option><option value="USD">Dolar</option></select></label></div>
+    <label class="f">Görsel bağlantısı <small>Boş bırakırsan mağazadan alınır</small><input name="gorsel" inputmode="url" autocomplete="off" placeholder="https://"></label>
+    <p class="err" id="err" role="alert" hidden></p>
+    <div class="row"><button type="button" class="quiet" data-kapat>Vazgeç</button><button class="main">Ekle</button></div></form>`);
+  const f=document.getElementById('form'), g=f.elements;
+  g.kategori.addEventListener('change',()=>{const y=g.kategori.value==='+';document.getElementById('yeni').hidden=!y;if(y)g.yeni.focus()});
+  let oneri='';
+  g.url.addEventListener('input',()=>{const l=linkAyir(g.url.value);if(l&&(g.ad.value===''||g.ad.value===oneri)){g.ad.value=oneri=l.ad}});
+  f.addEventListener('submit',e=>{
+    e.preventDefault();
+    const hata=(m,el)=>{const p=document.getElementById('err');p.textContent=m;p.hidden=false;el.focus()};
+    const l=linkAyir(g.url.value), ad=g.ad.value.trim(), kategori=(g.kategori.value==='+'?g.yeni.value:g.kategori.value).trim();
+    if(!l) return hata('Ürünün bağlantısını yapıştır.',g.url);
+    if(!ad) return hata('Ürünün adını yaz.',g.ad);
+    if(!kategori) return hata('Kategorinin adını yaz.',g.yeni);
+    const fiyat=g.fiyat.value.trim();
+    if(fiyat && !/^[\d.,\s]*\d[\d.,\s]*$/.test(fiyat)) return hata('Fiyata yalnız sayı yaz, örneğin 1.299,90.',g.fiyat);
+    const res=g.gorsel.value.trim();
+    if(res && !/^https?:\/\/[^\s]+$/i.test(res)) return hata('Görsel bağlantısı https:// ile başlamalı.',g.gorsel);
+    const istek={liste:'ekle',ad,kategori,url:l.url};
+    const not=g.aciklama.value.trim(); if(not) istek.aciklama=not;
+    if(fiyat){istek.fiyat=fiyat;istek.para_birimi=g.pb.value}
+    if(res) istek.gorsel=res;
+    gonder('Hediye listesi: ekle, '+ad,istek);
+  });
+  g.url.focus();
+}
+document.getElementById('add').addEventListener('click',ekleAc);
+grid.addEventListener('click',e=>{
+  const b=e.target.closest('[data-cut]'); if(!b) return;
+  const x=items.find(i=>i.id===b.dataset.cut); if(!x) return;
+  ac(`<h2 id="dlgh">Listeden çıkarılsın mı?</h2><p><b>${esc(x.ad)}</b> listeden çıkacak. Fikrini değiştirirsen “Çıkarılanlar”dan geri alabilirsin.</p>
+    <div class="row"><button type="button" class="quiet" data-kapat>Vazgeç</button><button type="button" class="main" id="evet">Evet, çıkar</button></div>`);
+  document.getElementById('evet').addEventListener('click',()=>gonder('Hediye listesi: çıkar, '+x.ad,{liste:'cikar',id:x.id}));
+});
+document.getElementById('removed').addEventListener('click',()=>{
+  fetch('cikarilanlar.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(v=>{
+    cikanlar=v.urunler||[];
+    ac(`<h2 id="dlgh">Çıkarılanlar</h2>${cikanlar.length?cikanlar.map(x=>`<div class="old"><span>${esc(x.ad)}<small>${esc(tarih(x.cikarildi))}</small></span><button type="button" data-geri="${esc(x.id)}">Geri al</button></div>`).join(''):'<p>Şimdilik çıkardığın bir ürün yok.</p>'}
+      <div class="row"><button type="button" class="quiet" data-kapat>Kapat</button></div>`);
+  }).catch(()=>ac('<h2 id="dlgh">Çıkarılanlar</h2><p>Şu an açılamadı, biraz sonra yeniden dene.</p><div class="row"><button type="button" data-kapat>Kapat</button></div>'));
+});
+dlg.addEventListener('click',e=>{
+  const b=e.target.closest('[data-geri]'); if(!b) return;
+  const x=cikanlar.find(i=>i.id===b.dataset.geri); if(x) gonder('Hediye listesi: geri al, '+x.ad,{liste:'geri_al',id:x.id});
+});
 }
 </script>
 </body>

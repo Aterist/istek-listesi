@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Hediye listesi fiyat kontrolü.
 
-items.json'daki her ürünün mağaza sayfasını açar, fiyatı ve stok durumunu okur,
+items.json'daki her ürünün mağaza sayfasını açar, fiyatı, stok durumunu ve ürün
+görselinin adresini okur,
 dolar fiyatlarını günün kuruyla TL'ye çevirir ve items.json'u günceller.
 Fiyatı düşen ya da stoğa geri giren ürün varsa bildirim.md dosyasını yazar;
 iş akışı bu dosyayı görünce bir GitHub issue'su açar.
@@ -16,6 +17,7 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from html.parser import HTMLParser
 
@@ -232,8 +234,81 @@ def metinden_stok(metin):
     return None
 
 
+# ---------- görsel ----------
+
+def jsonld_gorseller(parcalar):
+    """JSON-LD içindeki Product kaydının görsel adresleri."""
+    def adresler(g):
+        if isinstance(g, str):
+            yield g
+        elif isinstance(g, list):
+            for x in g:
+                yield from adresler(x)
+        elif isinstance(g, dict):
+            yield from adresler(g.get("contentUrl") or g.get("url"))
+
+    def dolas(o):
+        if isinstance(o, list):
+            for x in o:
+                yield from dolas(x)
+        elif isinstance(o, dict):
+            tur = o.get("@type")
+            if any(t in ("Product", "ProductGroup") for t in (tur if isinstance(tur, list) else [tur])):
+                yield from adresler(o.get("image"))
+            for k in ("@graph", "mainEntity", "itemListElement"):
+                yield from dolas(o.get(k))
+    for ham in parcalar:
+        try:
+            yield from dolas(json.loads(ham.strip().rstrip(";")))
+        except Exception:
+            continue
+
+
+def gorsel_calisiyor(adres):
+    """Adres, başka bir siteden istendiğinde de gerçekten resim döndürüyor mu?"""
+    istek = urllib.request.Request(adres, headers={
+        "User-Agent": UA, "Accept": "image/avif,image/webp,image/*,*/*;q=0.8"})
+    try:
+        with urllib.request.urlopen(istek, timeout=20) as yanit:
+            return (yanit.headers.get_content_type().startswith("image/")
+                    and yanit.geturl().startswith("https://") and len(yanit.read(600)) > 500)
+    except Exception:
+        return False
+
+
+def gorsel_adresi(ham, sayfa_url=""):
+    """Ham adresi https'li tam adrese çevirir; uygun değilse None."""
+    adres = html.unescape(str(ham or "")).strip()
+    if not adres:
+        return None
+    adres = urllib.parse.urljoin(sayfa_url, adres)
+    if adres.startswith("http://"):
+        adres = "https://" + adres[7:]
+    adres = urllib.parse.quote(adres, safe="%/:=&?~#+!$,;'@()*[]")
+    try:
+        parca = urllib.parse.urlsplit(adres)
+    except ValueError:
+        return None
+    if parca.scheme != "https" or "." not in (parca.hostname or "") or parca.username or len(adres) > 1000:
+        return None
+    return adres
+
+
+def gorsel_bul(a, sayfa_url, eldeki=None):
+    """Ürün görselini bulur: önce ürün kaydı (JSON-LD), sonra sayfanın paylaşım görseli."""
+    adaylar = []
+    for ham in [*jsonld_gorseller(a.jsonld), a.meta.get("og:image:secure_url"), a.meta.get("og:image"),
+                a.meta.get("twitter:image")]:
+        adres = gorsel_adresi(ham, sayfa_url)
+        if adres and adres not in adaylar and "logo" not in adres.lower():
+            adaylar.append(adres)
+    if eldeki and eldeki in adaylar:
+        return eldeki
+    return next((x for x in adaylar[:4] if gorsel_calisiyor(x)), None)
+
+
 def urun_oku(urun):
-    """Döndürür: (durum, fiyat, para_birimi, stok, not)."""
+    """Döndürür: (durum, fiyat, para_birimi, stok, not). Bulursa urun["gorsel"]i de doldurur."""
     url = urun.get("url")
     if not url:
         return "baglanti_yok", None, None, None, "Bağlantı yok"
@@ -254,6 +329,10 @@ def urun_oku(urun):
     except Exception:
         pass
     beklenen = urun.get("para_birimi") or "TRY"
+    if not urun.get("gorsel_elle"):  # elle verilmiş görsele dokunma
+        gorsel = gorsel_bul(a, url, urun.get("gorsel"))
+        if gorsel:
+            urun["gorsel"] = gorsel
 
     sonuc = jsonld_urun(a.jsonld)
     if sonuc:
@@ -286,6 +365,12 @@ def urun_oku(urun):
 def tl(v):
     s = f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
     return s[:-3] if s.endswith(",00") else s
+
+
+def yaz(dosya, veri):
+    with open(dosya, "w", encoding="utf-8") as f:
+        json.dump(veri, f, ensure_ascii=False, indent=2)
+        f.write("\n")
 
 
 def main():
@@ -331,9 +416,7 @@ def main():
         time.sleep(1.5)
 
     veri["guncellendi"] = gun
-    with open(DOSYA, "w", encoding="utf-8") as f:
-        json.dump(veri, f, ensure_ascii=False, indent=2)
-        f.write("\n")
+    yaz(DOSYA, veri)
 
     ozet = ["| Ürün | Durum | Fiyat | Stok | Not |", "|---|---|---|---|---|", *rapor]
     if kur:

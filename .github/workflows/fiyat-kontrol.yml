@@ -6,6 +6,8 @@ on:
   workflow_dispatch:        # Actions sekmesinden elle çalıştırmak için
   push:
     branches: [main]        # listeyi elle değiştirince sayfa yeniden yayınlanır
+  issues:
+    types: [opened]         # sayfadaki "Ürün ekle" ve "Listeden çıkar" tuşları
 
 permissions:
   contents: write
@@ -13,31 +15,52 @@ permissions:
   pages: write
   id-token: write
 
+# Depo herkese açık: başkasının açtığı issue sıraya girmez ve hiçbir iş çalıştırmaz.
 concurrency:
-  group: istek-listesi
+  group: ${{ (github.event_name != 'issues' || github.event.issue.user.login == github.repository_owner) && 'istek-listesi' || format('yok-{0}', github.run_id) }}
   cancel-in-progress: false
 
 jobs:
-  fiyat:
-    if: github.event_name != 'push'
+  guncelle:
+    # Issue ile yalnızca depo sahibi değişiklik yapabilir (betik de ayrıca denetler).
+    if: >-
+      github.event_name != 'issues' ||
+      (github.event.issue.user.login == github.repository_owner &&
+       github.event.issue.author_association == 'OWNER' &&
+       contains(github.event.issue.body, '"liste"'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main         # sırada beklerken eskimiş sürümle çalışmasın
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      # Bekleyen bütün istekleri uygular; peş peşe gelen isteklerden biri sırada iptal olsa da kaybolmaz.
+      - name: Ekleme ve çıkarma isteklerini uygula
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NO: ${{ github.event.issue.number }}
+        run: python scripts/liste_istekleri.py uygula
       - name: Fiyatları oku
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: python scripts/fiyat_kontrol.py
       - name: Değişiklikleri kaydet
+        env:
+          MESAJ: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && 'Fiyatlar güncellendi' || 'Liste güncellendi' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add items.json
+          git add items.json cikarilanlar.json
           if ! git diff --cached --quiet; then
-            git commit -m "Fiyatlar güncellendi: $(date -u +%F)"
+            git commit -m "$MESAJ: $(date -u +%F)"
             git pull --rebase origin main
             git push origin HEAD:main
           fi
+      - name: İstekleri cevapla ve kapat
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/liste_istekleri.py bildir
       - name: Fiyat düştüyse ya da stoğa girdiyse haber ver
         if: hashFiles('bildirim.md') != ''
         env:
@@ -49,8 +72,8 @@ jobs:
             --assignee "${{ github.repository_owner }}"
 
   yayinla:
-    needs: fiyat
-    if: ${{ !cancelled() && needs.fiyat.result != 'failure' }}
+    needs: guncelle
+    if: ${{ !cancelled() && needs.guncelle.result == 'success' }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -61,7 +84,7 @@ jobs:
           ref: main
       - uses: actions/configure-pages@v5
       - name: Sayfa dosyalarını hazırla
-        run: mkdir _site && cp index.html items.json _site/
+        run: mkdir _site && cp index.html items.json cikarilanlar.json _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
