@@ -1,3 +1,26 @@
 {
-  "urunler": []
+  "urunler": [
+    {
+      "id": "ams2pro",
+      "ad": "Bambu Lab AMS 2 Pro",
+      "kategori": "3D baskı",
+      "aciklama": "3D yazıcıya dört makara bağlayıp çok renkli baskı yapmayı sağlayan, filamenti de kurutan besleme ünitesi.",
+      "magaza": "MetaTechTR",
+      "url": "https://store.metatechtr.com/bambu-lab-ams-2-pro-automatic",
+      "para_birimi": "TRY",
+      "fiyat": 14109.88,
+      "fiyat_tl": 14109.88,
+      "onceki_fiyat_tl": 18690.27,
+      "eski_fiyat_tl": 18690.27,
+      "stok": "stokta",
+      "durum": "tamam",
+      "durum_notu": "Fiyat JSON-LD üzerinden okundu",
+      "kontrol": "2026-12-31",
+      "degisim": null,
+      "kdv_ekle": 20,
+      "gorsel": "https://metatechtr.tsoftstatic.com/bambu-lab-ams-2-pro-automatic-bambu-lab-ams-bambu-lab-a1-series-9467-67-O.webp",
+      "cikarildi": "2026-12-31",
+      "sira": 0
+    }
+  ]
 }
