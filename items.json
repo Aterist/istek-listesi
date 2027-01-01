@@ -1,6 +1,6 @@
 {
   "baslik": "Fırat'ın hediye listesi",
-  "guncellendi": "2026-12-31",
+  "guncellendi": "2027-01-01",
   "kur": {
     "usd_try": 51.6922,
     "kaynak": "TCMB döviz satış",
@@ -22,7 +22,7 @@
       "stok": "az",
       "durum": "tamam",
       "durum_notu": "Fiyat sayfa metni üzerinden okundu",
-      "kontrol": "2026-12-31",
+      "kontrol": "2027-01-01",
       "degisim": null,
       "gorsel": "https://static.ticimax.cloud/79598/uploads/urunresimleri/buyuk/shelly-plug-m-gen3-2li-akilli-priz-0e0fb-.jpg"
     },
@@ -41,7 +41,7 @@
       "stok": "stokta",
       "durum": "tamam",
       "durum_notu": "Fiyat meta üzerinden okundu",
-      "kontrol": "2026-12-31",
+      "kontrol": "2027-01-01",
       "degisim": null,
       "gorsel": "https://shop.beybi.com.tr/idea/ew/53/myassets/products/266/pu-touch.png?revision=1797341944"
     },
@@ -60,7 +60,7 @@
       "stok": "stokta",
       "durum": "tamam",
       "durum_notu": "Fiyat sayfa metni üzerinden okundu",
-      "kontrol": "2026-12-31",
+      "kontrol": "2027-01-01",
       "degisim": null,
       "kdv_ekle": 20,
       "gorsel": "https://www.dunyagrup.com/images/thumbnails/640/640/detailed/729/Western_Digital_WD_Red_Plus_NAS_Hard_Drive_4TB_3.5_SATA_6Gb_WD40EFPX.webp",
@@ -81,7 +81,7 @@
       "stok": "tükendi",
       "durum": "tamam",
       "durum_notu": "Fiyat JSON-LD üzerinden okundu",
-      "kontrol": "2026-12-31",
+      "kontrol": "2027-01-01",
       "degisim": null,
       "gorsel": "https://egemalt.com/wp-content/uploads/2023/12/cider-maya-1.webp"
     },
@@ -100,7 +100,7 @@
       "stok": "stokta",
       "durum": "tamam",
       "durum_notu": "Fiyat JSON-LD üzerinden okundu",
-      "kontrol": "2026-12-31",
+      "kontrol": "2027-01-01",
       "degisim": null,
       "gorsel": "https://robotistan.tsoftcdn.com/raspberry-pi-4-4gb-24866-78-O.jpg"
     },
@@ -199,7 +199,7 @@
       "stok": "tükendi",
       "durum": "tamam",
       "durum_notu": "Fiyat JSON-LD üzerinden okundu",
-      "kontrol": "2026-12-31",
+      "kontrol": "2027-01-01",
       "degisim": null,
       "gorsel": "https://tuncbotanik.com/uploads/p/p/gulibrisim-fidani-ipek-agaci-albizia-julibrissin_1.jpg?v=1720079689"
     },
@@ -336,7 +336,7 @@
       "stok": "stokta",
       "durum": "tamam",
       "durum_notu": "Fiyat JSON-LD üzerinden okundu",
-      "kontrol": "2026-12-31",
+      "kontrol": "2027-01-01",
       "degisim": null,
       "kdv_ekle": 20,
       "gorsel": "https://motorobit.tsoftcdn.com/g1200-12mp-1200x-7-inc-buyuk-ekranli-dijital-mikroskop-mikroskop-motorobit-37530-31-O.jpg"
@@ -376,7 +376,7 @@
       "stok": "tükendi",
       "durum": "tamam",
       "durum_notu": "Fiyat JSON-LD üzerinden okundu",
-      "kontrol": "2026-12-31",
+      "kontrol": "2027-01-01",
       "degisim": null,
       "gorsel": "https://zerzembe.com.tr/wp-content/uploads/2026/02/vitrin-1179.webp"
     },
@@ -395,7 +395,7 @@
       "stok": "stokta",
       "durum": "tamam",
       "durum_notu": "Fiyat JSON-LD üzerinden okundu",
-      "kontrol": "2026-12-31",
+      "kontrol": "2027-01-01",
       "degisim": null,
       "kdv_ekle": 20,
       "gorsel": "https://motorobit.tsoftcdn.com/e6b2-cwz6c-5-24v-1000-pulse-rotary-encoder-manyetik-enkoder-motorobit-66344-48-O.jpg"
@@ -415,7 +415,7 @@
       "stok": "stokta",
       "durum": "tamam",
       "durum_notu": "Fiyat JSON-LD üzerinden okundu",
-      "kontrol": "2026-12-31",
+      "kontrol": "2027-01-01",
       "degisim": null,
       "kdv_ekle": 20,
       "gorsel": "https://motorobit.tsoftcdn.com/hightek-24v-15a-metal-kasa-adaptor-led-driver-guc-kaynaklari-hightek-49944-31-O.jpg"
@@ -435,7 +435,7 @@
       "stok": "stokta",
       "durum": "tamam",
       "durum_notu": "Fiyat JSON-LD üzerinden okundu",
-      "kontrol": "2026-12-31",
+      "kontrol": "2027-01-01",
       "degisim": null,
       "kdv_ekle": 20,
       "gorsel": "https://motorobit.tsoftcdn.com/22r-50w-5-aluminyum-direnc-50w-aluminyum-direnc-motorobit-49713-37-O.jpg"
@@ -455,7 +455,7 @@
       "stok": "stokta",
       "durum": "tamam",
       "durum_notu": "Fiyat JSON-LD üzerinden okundu",
-      "kontrol": "2026-12-31",
+      "kontrol": "2027-01-01",
       "degisim": null,
       "kdv_ekle": 20,
       "gorsel": "https://motorobit.tsoftcdn.com/ism-bs542-acil-stop-butonu-metal-butonlar-isiso-54979-39-O.jpg"
@@ -475,7 +475,7 @@
       "stok": "stokta",
       "durum": "tamam",
       "durum_notu": "Fiyat JSON-LD üzerinden okundu",
-      "kontrol": "2026-12-31",
+      "kontrol": "2027-01-01",
       "degisim": null,
       "kdv_ekle": 20,
       "gorsel": "https://motorobit.tsoftcdn.com/xt60e-m-panel-tipi-erkek-konnektor-xt60-lipo-pil-kablo-ve-konnektorleri-amass-35464-41-O.jpg"
@@ -495,7 +495,7 @@
       "stok": "stokta",
       "durum": "tamam",
       "durum_notu": "Fiyat JSON-LD üzerinden okundu",
-      "kontrol": "2026-12-31",
+      "kontrol": "2027-01-01",
       "degisim": null,
       "kdv_ekle": 20,
       "gorsel": "https://motorobit.tsoftcdn.com/xt60-disi-lipo-pil-konnektor-lipo-pil-kablo-ve-konnektorleri-motorobit-62964-41-O.jpg"
@@ -515,7 +515,7 @@
       "stok": "stokta",
       "durum": "tamam",
       "durum_notu": "Fiyat JSON-LD üzerinden okundu",
-      "kontrol": "2026-12-31",
+      "kontrol": "2027-01-01",
       "degisim": null,
       "kdv_ekle": 20,
       "gorsel": "https://motorobit.tsoftcdn.com/14-awg-silikon-kablo-kirmizi-1-metre-silikon-cam-elyaf-kablolar-motorobit-55813-31-O.jpg"
@@ -535,7 +535,7 @@
       "stok": "stokta",
       "durum": "tamam",
       "durum_notu": "Fiyat JSON-LD üzerinden okundu",
-      "kontrol": "2026-12-31",
+      "kontrol": "2027-01-01",
       "degisim": null,
       "kdv_ekle": 20,
       "gorsel": "https://motorobit.tsoftcdn.com/su-gecirmez-bicak-sigorta-yuvasi-16awg-sigorta-yuvasi-motorobit-53806-37-O.jpg"
@@ -555,7 +555,7 @@
       "stok": "stokta",
       "durum": "tamam",
       "durum_notu": "Fiyat JSON-LD üzerinden okundu",
-      "kontrol": "2026-12-31",
+      "kontrol": "2027-01-01",
       "degisim": null,
       "kdv_ekle": 20,
       "gorsel": "https://motorobit.tsoftcdn.com/92x92x25mm-24v-010a-fan-2-kablolu-fan-profuse-51968-37-O.jpg"
@@ -575,7 +575,7 @@
       "stok": "stokta",
       "durum": "tamam",
       "durum_notu": "Fiyat JSON-LD üzerinden okundu",
-      "kontrol": "2026-12-31",
+      "kontrol": "2027-01-01",
       "degisim": null,
       "gorsel": "https://robolinkmarket.tsoftcdn.com/gt2-kapali-kayis-400mm-robolink-market-13637-63-O.jpg"
     },
@@ -594,7 +594,7 @@
       "stok": "stokta",
       "durum": "tamam",
       "durum_notu": "Fiyat meta üzerinden okundu",
-      "kontrol": "2026-12-31",
+      "kontrol": "2027-01-01",
       "degisim": null,
       "gorsel": "https://www.rulmanal.com.tr/idea/fq/78/myassets/products/078/sk-mil-tutucu.jpg?revision=1713508662"
     },
@@ -633,7 +633,7 @@
       "stok": "stokta",
       "durum": "tamam",
       "durum_notu": "Fiyat JSON-LD üzerinden okundu",
-      "kontrol": "2026-12-31",
+      "kontrol": "2027-01-01",
       "degisim": null,
       "kdv_ekle": 20,
       "gorsel": "https://motorobit.tsoftcdn.com/arduino-pro-micro-5v-klon-klon-arduino-modelleri-motorobit-39548-30-O.jpg"
@@ -653,7 +653,7 @@
       "stok": "stokta",
       "durum": "tamam",
       "durum_notu": "Fiyat JSON-LD üzerinden okundu",
-      "kontrol": "2026-12-31",
+      "kontrol": "2027-01-01",
       "degisim": null,
       "kdv_ekle": 20,
       "gorsel": "https://motorobit.tsoftcdn.com/10k-tek-turlu-potansiyometre-potansiyometre-motorobit-48035-33-O.jpg"
@@ -673,7 +673,7 @@
       "stok": "stokta",
       "durum": "tamam",
       "durum_notu": "Fiyat JSON-LD üzerinden okundu",
-      "kontrol": "2026-12-31",
+      "kontrol": "2027-01-01",
       "degisim": null,
       "kdv_ekle": 20,
       "gorsel": "https://motorobit.tsoftcdn.com/b103-10k-potansiyometre-potansiyometre-motorobit-55640-37-O.jpg"
@@ -693,7 +693,7 @@
       "stok": "stokta",
       "durum": "tamam",
       "durum_notu": "Fiyat JSON-LD üzerinden okundu",
-      "kontrol": "2026-12-31",
+      "kontrol": "2027-01-01",
       "degisim": null,
       "kdv_ekle": 20,
       "gorsel": "https://motorobit.tsoftcdn.com/kw4a-micro-switch-makarali-3-pin-30343-micro-switch-motorobit-35461-30-O.jpg"
@@ -713,7 +713,7 @@
       "stok": "stokta",
       "durum": "tamam",
       "durum_notu": "Fiyat JSON-LD üzerinden okundu",
-      "kontrol": "2026-12-31",
+      "kontrol": "2027-01-01",
       "degisim": null,
       "gorsel": "https://robolinkmarket.tsoftcdn.com/3d-yazici-rulmani-625zz-robolink-market-1802-71-O.webp"
     },
@@ -732,7 +732,7 @@
       "stok": "stokta",
       "durum": "tamam",
       "durum_notu": "Fiyat JSON-LD üzerinden okundu",
-      "kontrol": "2026-12-31",
+      "kontrol": "2027-01-01",
       "degisim": "2026-12-31",
       "gorsel": "https://robolinkmarket.tsoftcdn.com/10mm-krom-kapli-induksiyonlu-mil-500mm-robolink-market-9568-89-O.webp"
     },
@@ -751,7 +751,7 @@
       "stok": "stokta",
       "durum": "tamam",
       "durum_notu": "Fiyat JSON-LD üzerinden okundu",
-      "kontrol": "2026-12-31",
+      "kontrol": "2027-01-01",
       "degisim": null,
       "gorsel": "https://robolinkmarket.tsoftcdn.com/5mm-tane-bilya-misket-250-adet-robolink-market-11048-92-O.webp"
     },
@@ -770,7 +770,7 @@
       "stok": "stokta",
       "durum": "tamam",
       "durum_notu": "Fiyat JSON-LD üzerinden okundu",
-      "kontrol": "2026-12-31",
+      "kontrol": "2027-01-01",
       "degisim": null,
       "gorsel": "https://metatechtr.tsoftstatic.com/bambu-petg-basic-gray-refill-1kg-filament-bambu-lab-petg-bambu-lab-10401-76-O.webp"
     },
@@ -789,7 +789,7 @@
       "stok": "stokta",
       "durum": "tamam",
       "durum_notu": "Fiyat JSON-LD üzerinden okundu",
-      "kontrol": "2026-12-31",
+      "kontrol": "2027-01-01",
       "degisim": null,
       "gorsel": "https://www.robo90.com/m2-m6-pirinc-insert-somun-220-adet-kutulu-civata-somun-pul-robo90-robo90-53682-51-O.jpg"
     },
@@ -808,7 +808,7 @@
       "stok": "stokta",
       "durum": "tamam",
       "durum_notu": "Fiyat JSON-LD üzerinden okundu",
-      "kontrol": "2026-12-31",
+      "kontrol": "2027-01-01",
       "degisim": null,
       "gorsel": "https://robolinkmarket.tsoftcdn.com/m3-imbus-paslanmaz-civata-seti-500-parca-robolink-market-14487-81-O.jpg"
     },
@@ -827,7 +827,7 @@
       "stok": "stokta",
       "durum": "tamam",
       "durum_notu": "Fiyat JSON-LD üzerinden okundu",
-      "kontrol": "2026-12-31",
+      "kontrol": "2027-01-01",
       "degisim": null,
       "gorsel": "https://robolinkmarket.tsoftcdn.com/m5-yhb-vida-somun-ve-pul-seti-380-parca-robolink-market-14622-79-O.jpg"
     }
